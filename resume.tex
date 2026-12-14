@@ -149,7 +149,7 @@
 \section{SUMMARY}
  \begin{itemize}[leftmargin=0in, label={}]
     \small{\item{
-    Senior Software Development Engineer with 10+ years building Amazon's internal big data development platform for analytics and business data production. Lead platform services that let data engineers schedule, orchestrate, monitor, and recover Redshift and EMR workloads at scale, supporting \textbf{50K+ engineers} and \textbf{5M+ workflow executions/day}.
+    Senior software engineer with 10+ years at Amazon. Set technical direction for scheduling, dependency resolution, resource allocation, and execution on the internal platform that data engineers use to run Redshift and EMR pipelines.
     }}
  \end{itemize}
 
@@ -161,25 +161,26 @@
       {Big Data Technologies, Amazon}{Mar. 2023 -- Present}
       {Senior Software Development Engineer}{Seattle, WA}
       \resumeItemListStart
-        \resumeItem{\textbf{AI-Powered Operations Platform:} Led an Amazon Bedrock RAG platform for \textbf{30K+ developers}, automating root-cause analysis across \textbf{3M+ ETL executions/day} and reducing support by \textbf{50+ tickets/week}.}
-        \resumeItem{\textbf{Workflow Orchestration Platform:} Led redesign of Big Data Technologies' data pipeline and job orchestration platform, which schedules and executes \textbf{5M+ analytics jobs/day} for \textbf{50K+ Amazon data builders}; architected the scalable engine using an internal workflow service, EventBridge, DynamoDB, Kinesis, and queues for scheduling, retries, distributed state, and fault recovery.}
-        \resumeItem{Drove product and technical strategy for ambiguous orchestration initiatives, partnering across stakeholder teams through design, implementation, testing, deployment, and maintenance; reviewed peer designs for extensibility, performance, and security while improving reliability from \textbf{99.0\% to 99.99\%}.}
+        \resumeItem{Led the orchestration redesign for a platform running \textbf{3 million jobs a day}. Traced recurring stalls to job state scattered across queue handlers. Designed a durable workflow per run to own retries, enforce timeouts, and resume work at the failed step.}
+        \resumeItem{Aligned the teams responsible for scheduling, dependencies, compute allocation, execution, and operations on the handoffs between services. Planned the cutover for a first workload of \textbf{500K+ runs a day} by routing new runs in cohorts and letting in-flight jobs finish on their original executor.}
+        \resumeItem{Designed the Redshift load rewrite around one database session per load to preserve row counts and reject handling. The team built and migrated the executor in \textbf{roughly two months}, rolling out by load mode and using fallback to the legacy executor to identify regressions.}
+        \resumeItem{Led the launch of a self-service tool for failed jobs. Built the Amazon Bedrock integration that reads job events, logs, and runbooks. Common investigations that took engineers \textbf{30 minutes to several hours} typically took \textbf{under two minutes} with the tool.}
       \resumeItemListEnd
 
     \resumeSubheading
       {Big Data Technologies, Amazon}{Jul. 2019 -- Mar. 2023}
       {Software Development Engineer II}{Seattle, WA}
       \resumeItemListStart
-        \resumeItem{\textbf{Dependency Management \& Data Completeness Platform:} Led redesign of Big Data Technologies' dependency platform powering \textbf{5M+ analytics workflow executions/day} with fine-grained dataset completeness and declarative execution dependencies.}
-        \resumeItem{Built a lineage and completeness platform aggregating \textbf{50M+ completeness events/day}, with optimized storage for low-latency dependency evaluation, blocking-dataset detection, workflow recovery, automated redrive, and end-to-end debugging.}
+        \resumeItem{Redesigned how the dependency service determines when a job's input data is ready. Moved pending conditions from a graph database to DynamoDB and distributed evaluation across workers. Migrated teams in stages \textbf{without downtime}.}
+        \resumeItem{Designed hierarchical compaction for datasets that emitted a readiness signal every minute. Aggregated signals by time window while retaining links to the original records, bounding index growth and unblocking retirement of the legacy dependency service.}
+        \resumeItem{Built lineage tools that let pipeline owners trace a blocked job to its upstream dataset. The platform brought upstream failure investigations down from \textbf{hours or days to 3--7 minutes}.}
       \resumeItemListEnd
 
     \resumeSubheading
       {Amazon}{Jul. 2016 -- Jul. 2019}
       {Software Development Engineer I / II}{Bengaluru, India}
       \resumeItemListStart
-        \resumeItem{\textbf{Amazon Appstore Ingestion Platform:} Designed backend services for validating, processing, transcoding, and publishing Android application packages (APKs) submitted by external developers.}
-        \resumeItem{Built distributed ingestion workflows for secure onboarding and release pipelines, improving reliability, throughput, and developer experience.}
+        \resumeItem{Built backend services for the Amazon Appstore that validated and processed Android packages from external developers and automated their release through the publishing pipeline.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -196,9 +197,9 @@
 \section{SKILLS}
  \begin{itemize}[leftmargin=0in, label={}]
     \small{\item{
-     \textbf{Languages} {: Java, Python, Kotlin, TypeScript}\vspace{2pt} \\
-     \textbf{Distributed Systems \& Cloud} {: Workflow Orchestration, Event-Driven Architecture, DynamoDB, Kinesis, EventBridge, Lambda, ECS, S3, Docker, Kubernetes}\vspace{2pt} \\
-     \textbf{AI \& Data Platforms} {: LLMs, Agentic AI, RAG, Amazon Bedrock, Apache Spark, Apache Iceberg, Redshift}
+     \textbf{Languages} \quad Java, Python, Kotlin, TypeScript\vspace{2pt} \\
+     \textbf{Data platforms} \quad Amazon Redshift, EMR, Apache Spark, Apache Iceberg\vspace{2pt} \\
+     \textbf{Cloud services} \quad DynamoDB, SQS, Kinesis, EventBridge, Lambda, ECS/Fargate, S3, Amazon Bedrock
     }}
  \end{itemize}
 
